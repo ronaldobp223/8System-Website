@@ -40,12 +40,8 @@ export function Logo8System({
             <stop offset="100%" stopColor="#7C3AED" />
           </linearGradient>
         </defs>
-        <rect
-          x="4"
-          y="4"
-          width="112"
-          height="112"
-          rx="24"
+        <path
+          d="M60 4 C98 4 116 22 116 60 C116 98 98 116 60 116 C22 116 4 98 4 60 C4 22 22 4 60 4 Z"
           fill={isLight ? "#FFFFFF" : "#0C101B"}
           stroke={isLight ? "#CBD5E1" : "#1E293B"}
           strokeWidth="2.5"

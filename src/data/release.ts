@@ -16,14 +16,14 @@ export interface ReleaseInfo {
  * Live release.json is fetched at runtime so GitHub Actions can update it without rebuilding.
  */
 export const DEFAULT_RELEASE: ReleaseInfo = {
-  version: "1.0.5",
-  date: "2026-12-10",
-  file: "8System-Setup-v1.0.5.exe",
-  size: 53897291,
-  sha256: "e262db9be568b1e0edb6c2c56a76ff4ddab54920dad231a34011e076098b222d",
+  version: "1.2.0",
+  date: "2026-12-11",
+  file: "8System-Setup-v1.2.0.exe",
+  size: 54545551,
+  sha256: "0a789100d6ca58f731420d7f4b162f4366cce761a401c336408ec984c3888d5d",
   signed: false,
   published: true,
-  url: "https://github.com/ronaldobp223/8System-Website/releases/download/v1.0.5/8System-Setup-v1.0.5.exe",
+  url: "https://github.com/ronaldobp223/8System-Website/releases/download/v1.2.0/8System-Setup-v1.2.0.exe",
   releasesPageUrl: "https://github.com/ronaldobp223/8System-Website/releases",
   issuesUrl: "https://github.com/ronaldobp223/8System-Website/issues",
 };
