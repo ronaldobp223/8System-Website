@@ -1,5 +1,5 @@
 {
-  "host": "127.0.0.1",
-  "port": 5050,
-  "note": "Update host and port here whenever the public 8System auction server endpoint changes."
+  "host": "ezslk-118-71-65-236.run.pinggy-free.link",
+  "port": 33915,
+  "note": "Pinggy TCP tunnel (free tier is temporary; update this file whenever the tunnel restarts)."
 }
