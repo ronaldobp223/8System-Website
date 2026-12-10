@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="g8" x1="16" y1="12" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="48%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="gOrbit" x1="12" y1="84" x2="108" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="24" fill="#0C101B" stroke="#1E293B" stroke-width="2"/>
+  <ellipse cx="60" cy="60" rx="46" ry="18" transform="rotate(-24 60 60)" stroke="url(#gOrbit)" stroke-width="2.5"/>
+  <!-- Continuous Figure-8 / Infinity Ribbon -->
+  <path d="M60 60 C41 48 41 24 60 24 C79 24 79 48 60 60 C41 72 41 96 60 96 C79 96 79 72 60 60 Z"
+        stroke="url(#g8)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="60" cy="60" r="4.5" fill="#F8FAFC"/>
+</svg>

@@ -1,0 +1,28 @@
+# Never commit installers, archives, secrets, or databases
+*.exe
+*.msi
+*.zip
+*.rar
+*.7z
+*.sqlite
+*.sqlite-*
+*.db
+.env
+.env.*
+*.properties
+*.p12
+*.jks
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+token*.json
+
+# OS / IDE / build output
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+dist/
+*.tsbuildinfo

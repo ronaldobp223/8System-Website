@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #03050B;
+  --color-surface: #0C101B;
+  --color-electric: #2563EB;
+  --color-purple: #7C3AED;
+  --color-cyan: #22D3EE;
+  --color-ink: #F8FAFC;
+  --color-muted: #94A3B8;
+  --color-line: #1E293B;
+
+  --font-display: "Space Grotesk", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-vi: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
+  --font-en: "Inter", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #03050B;
+    color: #F8FAFC;
+    scroll-behavior: auto; /* handled by Lenis */
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[data-lang="vi"] body {
+    font-family: var(--font-vi);
+  }
+
+  html[data-lang="en"] body {
+    font-family: var(--font-en);
+  }
+
+  body {
+    background-color: #03050B;
+    color: #F8FAFC;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #22D3EE;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* Subtle futuristic dot/line grid with radial vignette */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 41, 59, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.32) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 25%, transparent 80%);
+}
+
+/* Animated gradient border utility (restrained, thin 1px) */
+@keyframes border-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.animated-border {
+  position: relative;
+  background: #0C101B;
+  border: 1px solid #1E293B;
+}
+
+.animated-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    transparent 250deg,
+    rgba(37, 99, 235, 0.75) 295deg,
+    rgba(124, 58, 237, 0.85) 330deg,
+    rgba(34, 211, 238, 0.8) 355deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  animation: border-spin 5s linear infinite;
+}
+
+.animated-border:hover::before,
+.animated-border-always::before {
+  opacity: 1;
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(120deg, #22D3EE 0%, #2563EB 45%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

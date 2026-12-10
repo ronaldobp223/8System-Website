@@ -1,0 +1,66 @@
+name: Sync Website Release Metadata
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Semantic version without leading v (e.g. 1.0.1)"
+        required: true
+      size:
+        description: "Installer size in bytes"
+        required: true
+      sha256:
+        description: "SHA-256 hex digest"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update public/release.json from GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VER="${{ inputs.version }}"
+            SIZE="${{ inputs.size }}"
+            SHA="${{ inputs.sha256 }}"
+            DATE=$(date -u +%Y-%m-%d)
+          else
+            TAG="${{ github.event.release.tag_name }}"
+            VER="${TAG#v}"
+            DATE=$(date -u +%Y-%m-%d)
+            FILE="8System-Setup-v${VER}.exe"
+            gh release download "$TAG" -p "$FILE" -p "${FILE}.sha256" --clobber
+            SIZE=$(stat -c%s "$FILE")
+            SHA=$(awk '{print tolower($1)}' "${FILE}.sha256")
+            rm -f "$FILE" "${FILE}.sha256"
+          fi
+          FILE="8System-Setup-v${VER}.exe"
+          URL="https://github.com/${{ github.repository }}/releases/download/v${VER}/${FILE}"
+          cat <<EOF > public/release.json
+          {
+            "version": "${VER}",
+            "date": "${DATE}",
+            "file": "${FILE}",
+            "size": ${SIZE},
+            "sha256": "${SHA}",
+            "signed": false,
+            "published": true,
+            "url": "${URL}",
+            "releasesPageUrl": "https://github.com/${{ github.repository }}/releases",
+            "issuesUrl": "https://github.com/${{ github.repository }}/issues"
+          }
+          EOF
+      - name: Commit updated public/release.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/release.json
+          git diff --cached --quiet || (git commit -m "chore(release): sync public/release.json" && git push)

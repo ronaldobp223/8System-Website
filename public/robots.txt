@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://__GH_USER__.github.io/8System-Website/sitemap.xml
