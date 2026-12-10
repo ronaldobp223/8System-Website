@@ -65,12 +65,12 @@ export function BentoFeatures() {
                   )}
                 </p>
               </div>
-              <div className="mt-6 overflow-hidden rounded-xl border border-[#1E293B] bg-[#060913]">
+              <div className="mt-6 overflow-hidden rounded-xl border border-[#1E293B] bg-[#03050B]">
                 <img
                   src="./assets/screenshots/offer.webp"
-                  alt={t("Giao diện đặt giá trực tiếp 8SYSTEM", "8SYSTEM direct bidding interface")}
+                  alt={t("Giao diện đặt giá trực tiếp & Proxy Bidding 8SYSTEM", "8SYSTEM direct & proxy bidding interface")}
                   loading="lazy"
-                  className="aspect-[16/9] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                  className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </div>
             </div>
@@ -207,12 +207,12 @@ export function BentoFeatures() {
                 </div>
               </div>
               <div className="flex items-center sm:col-span-6">
-                <div className="w-full overflow-hidden rounded-xl border border-[#1E293B] bg-[#060913]">
+                <div className="w-full overflow-hidden rounded-xl border border-[#1E293B] bg-[#03050B]">
                   <img
                     src="./assets/screenshots/wallet.webp"
-                    alt={t("Hộp thoại ví ký quỹ 8SYSTEM", "8SYSTEM escrow wallet dialog")}
+                    alt={t("Không gian ví ký quỹ SQLite 8SYSTEM", "8SYSTEM SQLite escrow wallet workspace")}
                     loading="lazy"
-                    className="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="aspect-[16/10] w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
               </div>

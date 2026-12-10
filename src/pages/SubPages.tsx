@@ -29,39 +29,39 @@ export function ChangelogPage() {
           </div>
           <ul className="mt-6 space-y-3 text-sm leading-relaxed text-[#94A3B8]">
             <li>
-              <span className="mr-2 rounded bg-[#2563EB]/20 px-2 py-0.5 font-mono text-xs text-[#60A5FA]">
-                INSTALLER
+              <span className="mr-2 rounded bg-[#22D3EE]/20 px-2 py-0.5 font-mono text-xs text-[#22D3EE]">
+                MEDIA &amp; GALLERY
               </span>
               {t(
-                "Phát hành bộ cài đặt Windows 64-bit thực tế (jpackage + Inno Setup 6) kèm Java Runtime rút gọn và JavaFX 21, không cần quyền Administrator, hỗ trợ nâng cấp tại chỗ và gỡ cài đặt chuẩn Windows.",
-                "First standalone Windows 64-bit installer (jpackage + Inno Setup 6) with trimmed Java Runtime and JavaFX 21, no Admin rights required, in-place upgrades and clean uninstall."
+                "Cập nhật bộ ảnh sản phẩm studio cao cấp cho toàn bộ phân loại (Nghệ thuật · Điện tử · Phương tiện) và video hướng dẫn tương tác quay trực tiếp từ giao diện Auction OS mới nhất.",
+                "Upgraded studio-grade product gallery assets across all categories (Art · Electronics · Vehicles) and a new live-recorded Auction OS in-app walkthrough video."
+              )}
+            </li>
+            <li>
+              <span className="mr-2 rounded bg-[#2563EB]/20 px-2 py-0.5 font-mono text-xs text-[#60A5FA]">
+                AUCTION OS UI
+              </span>
+              {t(
+                "Thiết kế lại toàn diện giao diện desktop theo chuẩn Windows 11 Fluent không viền: thanh điều hướng thu gọn thông minh, Phòng đấu Meridian 3 vùng kèm Live Tape Ticker, biểu đồ Trading AreaChart, Tổng quan Bento Grid, Sàn đấu giá thẻ 3 cột, Ví ký quỹ toàn trang, Lịch sử JSON, chế độ Auction OS Dark / Fluent Light và Trung tâm Quản trị Admin.",
+                "Complete frameless Windows 11 Fluent desktop redesign: collapsible navigation rail, 3-zone Meridian Live Auction Room with Live Tape Ticker and Trading AreaChart, Bento Dashboard, 3-column Marketplace Grid, full-page SQLite Escrow Wallet, JSON Audit History, Dark/Light themes and Admin Command Center."
               )}
             </li>
             <li>
               <span className="mr-2 rounded bg-emerald-500/20 px-2 py-0.5 font-mono text-xs text-emerald-300">
-                OAUTH
+                UPDATER &amp; ICON
               </span>
               {t(
-                "Bảo toàn xác thực Google OAuth 2.0 cho ứng dụng desktop qua trình duyệt hệ thống, PKCE (S256), loopback redirect và trao đổi mã phía máy chủ.",
-                "Native desktop Google OAuth 2.0 via system browser, PKCE (S256), loopback redirect and server-side token exchange."
+                "Biểu tượng Desktop Squircle 32-bit chuẩn Win32 đồng bộ đa nền tảng và cơ chế tự cập nhật 1 lần nhảy thẳng lên bản mới nhất có xác thực SHA-256, giữ nguyên thư mục cài đặt tùy chỉnh.",
+                "Native 32-bit Win32 Squircle desktop icon unified across app and web, plus single-hop SHA-256 verified auto-updater preserving custom install directories."
               )}
             </li>
             <li>
               <span className="mr-2 rounded bg-[#7C3AED]/20 px-2 py-0.5 font-mono text-xs text-[#C4B5FD]">
-                AUCTION
+                CORE ENGINE
               </span>
               {t(
-                "Đầy đủ sàn đấu giá thời gian thực: đặt giá trực tiếp, Proxy Bidding, chống phút chót +60s, ví ký quỹ mô phỏng SQLite ACID, đăng ảnh sản phẩm, biểu đồ giá và xuất JSON.",
-                "Complete real-time auction engine: direct bidding, Proxy Bidding, +60s anti-sniping, ACID SQLite escrow wallet, seller photos, price chart and JSON export."
-              )}
-            </li>
-            <li>
-              <span className="mr-2 rounded bg-amber-500/20 px-2 py-0.5 font-mono text-xs text-amber-300">
-                PORTABLE
-              </span>
-              {t(
-                "Hỗ trợ cấu hình theo tài khoản Windows (%APPDATA%\\8System\\client.properties), tự lấy địa chỉ máy chủ qua HTTPS (api/server.json) và hiển thị trạng thái kết nối máy chủ trên màn hình đăng nhập.",
-                "Per-user Windows config (%APPDATA%\\8System\\client.properties), HTTPS remote server endpoint discovery and live server connection indicator on sign-in."
+                "Bảo toàn 100% lõi thời gian thực Java 21 Virtual Threads, Google OAuth 2.0 + PKCE, Proxy Bidding, chống phút chót +60s, ví ký quỹ SQLite ACID và tự phát hiện máy chủ qua HTTPS.",
+                "Preserves the full real-time Java 21 Virtual Threads engine, Google OAuth 2.0 + PKCE, Proxy Bidding, +60s anti-sniping, ACID SQLite escrow wallet and HTTPS endpoint discovery."
               )}
             </li>
           </ul>

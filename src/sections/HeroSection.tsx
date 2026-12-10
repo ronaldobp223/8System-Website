@@ -1,7 +1,7 @@
 import React, { Suspense, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Download, HardDrive, Monitor } from "lucide-react";
+import { ArrowRight, CheckCircle2, Download, HardDrive, Monitor, Play } from "lucide-react";
 import { Logo8System } from "@/components/Logo8System";
 import { MagneticButton } from "@/components/MagneticButton";
 import { useI18n } from "@/lib/i18n";
@@ -23,8 +23,9 @@ export function HeroSection() {
     }
   }, []);
 
-  const scrollToFeatures = () => {
-    document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
+  const openDemoVideo = () => {
+    document.getElementById("showcase")?.scrollIntoView({ behavior: "smooth" });
+    window.dispatchEvent(new CustomEvent("8system:open-demo-video"));
   };
 
   return (
@@ -103,9 +104,9 @@ export function HeroSection() {
               </MagneticButton>
             )}
 
-            <MagneticButton size="lg" variant="secondary" onClick={scrollToFeatures}>
-              <span>{t("Khám phá tính năng", "Explore Features")}</span>
-              <ArrowRight className="h-4 w-4 text-[#22D3EE]" />
+            <MagneticButton size="lg" variant="secondary" onClick={openDemoVideo}>
+              <Play className="h-4 w-4 fill-current text-[#22D3EE]" />
+              <span>{t("Xem video giới thiệu", "Watch Walkthrough")}</span>
             </MagneticButton>
           </motion.div>
 

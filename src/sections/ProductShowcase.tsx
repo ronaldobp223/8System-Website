@@ -2,82 +2,172 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Play, RotateCcw, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { useRelease } from "@/lib/useRelease";
 import { cn, prefersReducedMotion } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface ScreenItem {
+interface ShowcaseItem {
   id: string;
+  kind: "video" | "image";
   src: string;
+  poster?: string;
   labelVi: string;
   labelEn: string;
   captionVi: string;
   captionEn: string;
 }
 
-const SCREENS: ScreenItem[] = [
+const ITEMS: ShowcaseItem[] = [
+  {
+    id: "video",
+    kind: "video",
+    src: "./assets/videos/8system-demo.mp4",
+    poster: "./assets/videos/8system-demo-poster.webp",
+    labelVi: "Video giới thiệu",
+    labelEn: "Walkthrough Video",
+    captionVi:
+      "Video ghi hình trực tiếp toàn bộ trải nghiệm 8SYSTEM Auction OS mới nhất: đăng nhập Auth Studio, Tổng quan Bento, Sàn đấu giá, Ví ký quỹ SQLite, Đặt giá trực tiếp, Proxy Bidding, Lịch sử JSON, chế độ Sáng/Tối và Quản trị.",
+    captionEn:
+      "Real live-recorded walkthrough of the latest 8SYSTEM Auction OS build: Auth Studio, Bento Dashboard, Marketplace, SQLite Escrow Wallet, Live Bidding, Proxy Auto-Bid, JSON Audit, Dark/Light themes and Admin Center.",
+  },
   {
     id: "room",
+    kind: "image",
     src: "./assets/screenshots/room.webp",
     labelVi: "Phòng đấu trực tiếp",
     labelEn: "Live Auction Room",
     captionVi:
-      "Danh mục phiên bên trái; giá cao nhất, người dẫn đầu, đồng hồ chốt phiên và ô đặt giá trực tiếp bên phải.",
+      "Không gian Meridian 3 vùng với dải Live Tape Ticker, sổ phiên có thể thu gọn, thanh tiến trình đếm ngược +60s, đặt giá nhanh và biểu đồ Trading AreaChart thời gian thực.",
     captionEn:
-      "Auction catalogue on the left; live highest bid, leader, closing timer and direct bid panel on the right.",
+      "Meridian 3-zone auction cockpit with Live Tape Ticker ribbon, collapsible order book, +60s anti-sniping countdown gauge, direct bidding and real-time Trading AreaChart.",
   },
   {
-    id: "login",
-    src: "./assets/screenshots/login.webp",
-    labelVi: "Đăng nhập & Google OAuth",
-    labelEn: "Sign-In & Google OAuth",
+    id: "dashboard",
+    kind: "image",
+    src: "./assets/screenshots/dashboard.webp",
+    labelVi: "Tổng quan Bento",
+    labelEn: "Bento Dashboard",
     captionVi:
-      "Đăng nhập bằng tài khoản riêng hoặc Google OAuth 2.0, kèm chỉ báo trạng thái máy chủ trực tuyến.",
+      "Bảng điều khiển tổng hợp 4 KPI trực tiếp từ máy chủ, phiên đấu nổi bật, danh sách sắp kết thúc, danh mục sản phẩm và dòng hoạt động đặt giá gần nhất.",
     captionEn:
-      "Sign in with your own account or Google OAuth 2.0, with a live server connectivity indicator.",
+      "Real-time Bento Grid dashboard with 4 live KPIs, featured lot spotlight, ending-soon tracker, category tiles and recent floor activity.",
   },
   {
     id: "catalogue",
+    kind: "image",
     src: "./assets/screenshots/catalogue.webp",
-    labelVi: "Danh mục & Ảnh sản phẩm",
-    labelEn: "Catalogue & Photos",
+    labelVi: "Sàn đấu giá",
+    labelEn: "Marketplace Grid",
     captionVi:
-      "Lọc theo phân loại (Điện tử, Nghệ thuật, Phương tiện), trạng thái, từ khóa và xem ảnh sản phẩm người bán tải lên.",
+      "Lưới thẻ sản phẩm ảo hóa 3 cột thích ứng theo kích thước màn hình, lọc nhanh theo trạng thái (Đang đấu · Sắp mở · Đã thanh toán), phân loại và xem ảnh sản phẩm thực tế.",
     captionEn:
-      "Filter by category (Electronics, Art, Vehicles), status, keywords and inspect seller-uploaded photos.",
-  },
-  {
-    id: "history",
-    src: "./assets/screenshots/history.webp",
-    labelVi: "Biểu đồ giá & Lịch sử",
-    labelEn: "Price Chart & History",
-    captionVi:
-      "Biểu đồ diễn biến giá theo thời gian thực, lịch sử đặt giá công khai với tên hiển thị đồng bộ và nút xuất JSON.",
-    captionEn:
-      "Real-time timestamp price chart, public bid history with synced display names and one-click JSON export.",
+      "Responsive 3-column virtualized Marketplace card grid with quick status chips (Live · Upcoming · Paid), category filters and seller-uploaded photos.",
   },
   {
     id: "wallet",
+    kind: "image",
     src: "./assets/screenshots/wallet.webp",
     labelVi: "Ví ký quỹ SQLite",
     labelEn: "SQLite Escrow Wallet",
     captionVi:
-      "Nạp/rút VND mô phỏng, theo dõi Số dư · Đang giữ (ký quỹ) · Khả dụng và 100 giao dịch gần nhất.",
+      "Không gian ví toàn trang với thẻ ảo 8SYSTEM Escrow, nạp/rút VND mô phỏng an toàn (UUID idempotent), theo dõi Số dư · Đang ký quỹ · Khả dụng và sổ cái 100 giao dịch gần nhất.",
     captionEn:
-      "Deposit/withdraw simulated VND, monitor Balance · Held (Escrow) · Available and the last 100 transactions.",
+      "Full-page fintech escrow workspace featuring the 8SYSTEM Escrow card, idempotent VND deposit/withdraw, Balance · Held · Available tracking and a filterable 100-entry ledger.",
+  },
+  {
+    id: "history",
+    kind: "image",
+    src: "./assets/screenshots/history.webp",
+    labelVi: "Lịch sử & Kiểm toán",
+    labelEn: "History & JSON Audit",
+    captionVi:
+      "Tra cứu toàn bộ nhật ký trả giá công khai theo từng phiên, phân biệt rõ lượt đặt thủ công với Proxy Auto-Bid, tên hiển thị đồng bộ và xuất báo cáo JSON 1 chạm.",
+    captionEn:
+      "Full auction history & audit archive distinguishing manual bids from Proxy Auto-Bids with synced display names and one-click JSON export.",
+  },
+  {
+    id: "login",
+    kind: "image",
+    src: "./assets/screenshots/login.webp",
+    labelVi: "Đăng nhập & OAuth",
+    labelEn: "Auth Studio & OAuth",
+    captionVi:
+      "Cổng xác thực thương mại với cửa sổ Fluent không viền, thanh chuyển đổi Đăng nhập / Tạo tài khoản, Google OAuth 2.0 + PKCE và chỉ báo trạng thái máy chủ trực tuyến.",
+    captionEn:
+      "Frameless Fluent Auth Studio with segmented Sign-In / Register tabs, Google OAuth 2.0 + PKCE, architecture Bento highlights and live server status telemetry.",
+  },
+  {
+    id: "room-light",
+    kind: "image",
+    src: "./assets/screenshots/room-light.webp",
+    labelVi: "Chế độ Sáng (Light)",
+    labelEn: "Fluent Light Mode",
+    captionVi:
+      "Chuyển đổi tức thì giữa Auction OS Dark (#03050B) và Fluent Light (#F3F6FB) có độ tương phản cao, kèm biểu ngữ cảnh báo vượt giá và trung tâm thông báo trực tiếp.",
+    captionEn:
+      "Instant switching between Auction OS Dark (#03050B) and high-contrast Fluent Light (#F3F6FB), complete with live outbid banners and Notification Center.",
+  },
+  {
+    id: "admin",
+    kind: "image",
+    src: "./assets/screenshots/admin.webp",
+    labelVi: "Quản trị hệ thống",
+    labelEn: "Admin Center",
+    captionVi:
+      "Trung tâm điều hành dành riêng cho Quản trị viên: 4 chỉ số toàn sàn, tìm kiếm & khóa/mở khóa tài khoản người dùng và bảng điều phối đóng sớm / hủy phiên.",
+    captionEn:
+      "Admin-only Command Center with 4 live platform KPIs, account directory with lock/unlock controls and active auction moderation.",
   },
 ];
 
+const IMAGE_ITEMS = ITEMS.filter((item) => item.kind === "image");
+
 export function ProductShowcase() {
   const { lang, t } = useI18n();
+  const release = useRelease();
   const [activeIdx, setActiveIdx] = useState(0);
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [lightboxImgIdx, setLightboxImgIdx] = useState<number | null>(null);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [videoEnded, setVideoEnded] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const onOpenVideo = () => {
+      setActiveIdx(0);
+      setVideoEnded(false);
+      setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.currentTime = 0;
+          videoRef.current.play().then(() => setVideoPlaying(true)).catch(() => {});
+        }
+      }, 350);
+    };
+    window.addEventListener("8system:open-demo-video", onOpenVideo);
+    return () => window.removeEventListener("8system:open-demo-video", onOpenVideo);
+  }, []);
+
+  useEffect(() => {
+    if (lightboxImgIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxImgIdx(null);
+      else if (e.key === "ArrowLeft") {
+        setLightboxImgIdx((prev) =>
+          prev === null ? null : (prev + IMAGE_ITEMS.length - 1) % IMAGE_ITEMS.length
+        );
+      } else if (e.key === "ArrowRight") {
+        setLightboxImgIdx((prev) => (prev === null ? null : (prev + 1) % IMAGE_ITEMS.length));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxImgIdx]);
 
   useEffect(() => {
     if (prefersReducedMotion() || !sectionRef.current || !frameRef.current) return;
@@ -85,9 +175,9 @@ export function ProductShowcase() {
       gsap.fromTo(
         frameRef.current,
         {
-          rotateX: 11,
-          scale: 0.93,
-          y: 36,
+          rotateX: 10,
+          scale: 0.94,
+          y: 34,
           transformPerspective: 1600,
         },
         {
@@ -108,17 +198,44 @@ export function ProductShowcase() {
     return () => ctx.revert();
   }, []);
 
+  const handleSelectTab = (idx: number) => {
+    if (activeIdx === 0 && idx !== 0 && videoRef.current) {
+      videoRef.current.pause();
+      setVideoPlaying(false);
+    }
+    setActiveIdx(idx);
+    if (idx === 0) setVideoEnded(false);
+  };
+
+  const handleStartVideo = () => {
+    if (!videoRef.current) return;
+    setVideoEnded(false);
+    videoRef.current.play().then(() => setVideoPlaying(true)).catch(() => {});
+  };
+
+  const handleReplayVideo = () => {
+    if (!videoRef.current) return;
+    videoRef.current.currentTime = 0;
+    setVideoEnded(false);
+    videoRef.current.play().then(() => setVideoPlaying(true)).catch(() => {});
+  };
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || (ITEMS[activeIdx].kind === "video" && videoPlaying)) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -y * 5, ry: x * 6 });
+    setTilt({ rx: -y * 4, ry: x * 5 });
   };
 
   const resetTilt = () => setTilt({ rx: 0, ry: 0 });
 
-  const active = SCREENS[activeIdx];
+  const active = ITEMS[activeIdx];
+  const openActiveLightbox = () => {
+    if (active.kind !== "image") return;
+    const imgIdx = IMAGE_ITEMS.findIndex((item) => item.id === active.id);
+    if (imgIdx >= 0) setLightboxImgIdx(imgIdx);
+  };
 
   return (
     <section ref={sectionRef} id="showcase" className="relative py-24 sm:py-32">
@@ -126,46 +243,51 @@ export function ProductShowcase() {
         {/* Heading */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#22D3EE]">
-            {t("Giao diện ứng dụng thực tế", "Real Desktop Interface")}
+            {t(`Giao diện & Video thực tế · v${release.version}`, `Real Desktop Interface & Video · v${release.version}`)}
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold text-[#F8FAFC] sm:text-5xl">
             {t("Thiết kế tập trung vào từng phiên đấu.", "Built for clarity under the clock.")}
           </h2>
           <p className="mt-4 text-base text-[#94A3B8]">
             {t(
-              "Ảnh chụp trực tiếp từ ứng dụng JavaFX 8SYSTEM trong quy trình kiểm thử tự động — không sử dụng giao diện giả lập.",
-              "Captured directly from the real JavaFX 8SYSTEM application during automated UI verification — zero mocked dashboards."
+              "Video và ảnh chụp trực tiếp từ ứng dụng desktop JavaFX 8SYSTEM Auction OS bản mới nhất — 100% giao diện thực tế, không dùng ảnh giả lập.",
+              "Video and screenshots captured directly from the latest 8SYSTEM Auction OS JavaFX desktop build — 100% real interface, zero mockups."
             )}
           </p>
         </div>
 
-        {/* Screen Switcher Tabs */}
+        {/* Media Switcher Tabs */}
         <div
           role="tablist"
-          aria-label={t("Màn hình ứng dụng", "Application screens")}
+          aria-label={t("Video và màn hình ứng dụng", "Walkthrough video and application screens")}
           className="mt-10 flex flex-wrap justify-center gap-2"
         >
-          {SCREENS.map((s, idx) => (
+          {ITEMS.map((item, idx) => (
             <button
-              key={s.id}
+              key={item.id}
               type="button"
               role="tab"
               aria-selected={activeIdx === idx}
-              onClick={() => setActiveIdx(idx)}
+              onClick={() => handleSelectTab(idx)}
               className={cn(
-                "rounded-xl border px-4 py-2 text-sm font-medium transition-all duration-200",
+                "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-medium transition-all duration-200",
                 activeIdx === idx
-                  ? "border-[#2563EB]/70 bg-[#2563EB]/15 text-[#F8FAFC] shadow-[0_0_24px_-6px_rgba(37,99,235,0.65)]"
+                  ? item.kind === "video"
+                    ? "border-[#22D3EE]/70 bg-gradient-to-r from-[#2563EB]/25 to-[#22D3EE]/20 text-[#F8FAFC] shadow-[0_0_24px_-6px_rgba(34,211,238,0.65)]"
+                    : "border-[#2563EB]/70 bg-[#2563EB]/15 text-[#F8FAFC] shadow-[0_0_24px_-6px_rgba(37,99,235,0.65)]"
                   : "border-[#1E293B] bg-[#0C101B] text-[#94A3B8] hover:border-[#334155] hover:text-[#F8FAFC]"
               )}
             >
-              {lang === "vi" ? s.labelVi : s.labelEn}
+              {item.kind === "video" && (
+                <Play className="h-3.5 w-3.5 fill-current text-[#22D3EE]" />
+              )}
+              <span>{lang === "vi" ? item.labelVi : item.labelEn}</span>
             </button>
           ))}
         </div>
 
         {/* Floating 3D Application Window */}
-        <div className="relative mx-auto mt-10 max-w-[1040px]">
+        <div className="relative mx-auto mt-10 max-w-[1080px]">
           {/* Ambient glow behind window */}
           <div
             aria-hidden="true"
@@ -191,37 +313,94 @@ export function ProductShowcase() {
               </div>
               <div className="flex items-center gap-2 font-mono text-xs text-[#94A3B8]">
                 <img src="./assets/icons/favicon-32.png" alt="" width={14} height={14} className="rounded" />
-                <span>8system · {lang === "vi" ? active.labelVi : active.labelEn}</span>
+                <span>8SYSTEM · {lang === "vi" ? active.labelVi : active.labelEn}</span>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxIdx(activeIdx)}
-                aria-label={t("Phóng to ảnh", "Zoom screenshot")}
-                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-[#F8FAFC]"
-              >
-                <Maximize2 className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{t("Phóng to", "Zoom")}</span>
-              </button>
+              {active.kind === "image" ? (
+                <button
+                  type="button"
+                  onClick={openActiveLightbox}
+                  aria-label={t("Phóng to ảnh", "Zoom screenshot")}
+                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-[#94A3B8] transition-colors hover:bg-white/5 hover:text-[#F8FAFC]"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{t("Phóng to", "Zoom")}</span>
+                </button>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#22D3EE]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE]" />
+                  HD 24FPS
+                </span>
+              )}
             </div>
 
             {/* Viewport */}
-            <div
-              onClick={() => setLightboxIdx(activeIdx)}
-              className="relative aspect-[1240/790] w-full cursor-zoom-in overflow-hidden bg-[#060913]"
-            >
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={active.id}
+            {active.kind === "video" ? (
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#03050B]">
+                <video
+                  ref={videoRef}
                   src={active.src}
-                  alt={lang === "vi" ? active.labelVi : active.labelEn}
-                  initial={{ opacity: 0, scale: 1.015 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.99 }}
-                  transition={{ duration: 0.3 }}
+                  poster={active.poster}
+                  controls={videoPlaying || videoEnded}
+                  playsInline
+                  preload="metadata"
+                  onPlay={() => {
+                    setVideoPlaying(true);
+                    setVideoEnded(false);
+                    resetTilt();
+                  }}
+                  onPause={() => setVideoPlaying(false)}
+                  onEnded={() => {
+                    setVideoPlaying(false);
+                    setVideoEnded(true);
+                  }}
                   className="h-full w-full object-contain"
                 />
-              </AnimatePresence>
-            </div>
+
+                {!videoPlaying && (
+                  <button
+                    type="button"
+                    onClick={videoEnded ? handleReplayVideo : handleStartVideo}
+                    aria-label={
+                      videoEnded
+                        ? t("Xem lại video giới thiệu", "Replay walkthrough video")
+                        : t("Phát video giới thiệu", "Play walkthrough video")
+                    }
+                    className="group absolute inset-0 flex flex-col items-center justify-center bg-[#03050B]/35 backdrop-blur-[1px] transition-colors hover:bg-[#03050B]/20"
+                  >
+                    <span className="flex h-20 w-20 items-center justify-center rounded-full border border-[#22D3EE]/60 bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white shadow-[0_0_50px_-6px_rgba(34,211,238,0.85)] transition-transform duration-300 group-hover:scale-108">
+                      {videoEnded ? (
+                        <RotateCcw className="h-8 w-8" />
+                      ) : (
+                        <Play className="ml-1 h-8 w-8 fill-current" />
+                      )}
+                    </span>
+                    <span className="mt-4 rounded-full border border-[#1E293B] bg-[#080B14]/90 px-4 py-1.5 font-mono text-xs font-medium text-[#F8FAFC] shadow-lg backdrop-blur-md">
+                      {videoEnded
+                        ? t("Xem lại video giới thiệu 8SYSTEM", "Replay 8SYSTEM Walkthrough")
+                        : t(`Phát video giới thiệu 8SYSTEM v${release.version}`, `Play 8SYSTEM v${release.version} Walkthrough`)}
+                    </span>
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div
+                onClick={openActiveLightbox}
+                className="relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden bg-[#03050B]"
+              >
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={active.id}
+                    src={active.src}
+                    alt={lang === "vi" ? active.labelVi : active.labelEn}
+                    initial={{ opacity: 0, scale: 1.012 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.99 }}
+                    transition={{ duration: 0.28 }}
+                    className="h-full w-full object-contain"
+                  />
+                </AnimatePresence>
+              </div>
+            )}
           </div>
 
           <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-[#94A3B8]">
@@ -230,14 +409,14 @@ export function ProductShowcase() {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox Modal (Screenshots) */}
       <AnimatePresence>
-        {lightboxIdx !== null && (
+        {lightboxImgIdx !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightboxIdx(null)}
+            onClick={() => setLightboxImgIdx(null)}
             className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
           >
             <div
@@ -246,7 +425,7 @@ export function ProductShowcase() {
             >
               <button
                 type="button"
-                onClick={() => setLightboxIdx(null)}
+                onClick={() => setLightboxImgIdx(null)}
                 aria-label={t("Đóng", "Close")}
                 className="absolute -top-12 right-0 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1E293B] bg-[#0C101B] text-[#F8FAFC] hover:border-[#334155]"
               >
@@ -255,7 +434,9 @@ export function ProductShowcase() {
 
               <button
                 type="button"
-                onClick={() => setLightboxIdx((lightboxIdx + SCREENS.length - 1) % SCREENS.length)}
+                onClick={() =>
+                  setLightboxImgIdx((lightboxImgIdx + IMAGE_ITEMS.length - 1) % IMAGE_ITEMS.length)
+                }
                 aria-label={t("Ảnh trước", "Previous")}
                 className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1E293B] bg-[#0C101B]/90 text-[#F8FAFC] hover:border-[#334155]"
               >
@@ -264,7 +445,7 @@ export function ProductShowcase() {
 
               <button
                 type="button"
-                onClick={() => setLightboxIdx((lightboxIdx + 1) % SCREENS.length)}
+                onClick={() => setLightboxImgIdx((lightboxImgIdx + 1) % IMAGE_ITEMS.length)}
                 aria-label={t("Ảnh tiếp", "Next")}
                 className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1E293B] bg-[#0C101B]/90 text-[#F8FAFC] hover:border-[#334155]"
               >
@@ -272,12 +453,18 @@ export function ProductShowcase() {
               </button>
 
               <img
-                src={SCREENS[lightboxIdx].src}
-                alt={lang === "vi" ? SCREENS[lightboxIdx].labelVi : SCREENS[lightboxIdx].labelEn}
+                src={IMAGE_ITEMS[lightboxImgIdx].src}
+                alt={
+                  lang === "vi"
+                    ? IMAGE_ITEMS[lightboxImgIdx].labelVi
+                    : IMAGE_ITEMS[lightboxImgIdx].labelEn
+                }
                 className="max-h-[82vh] max-w-full rounded-xl border border-[#1E293B] object-contain shadow-2xl"
               />
               <p className="mt-3 text-center text-sm text-[#94A3B8]">
-                {lang === "vi" ? SCREENS[lightboxIdx].captionVi : SCREENS[lightboxIdx].captionEn}
+                {lang === "vi"
+                  ? IMAGE_ITEMS[lightboxImgIdx].captionVi
+                  : IMAGE_ITEMS[lightboxImgIdx].captionEn}
               </p>
             </div>
           </motion.div>

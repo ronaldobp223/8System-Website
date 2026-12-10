@@ -249,8 +249,8 @@ export function DownloadPage() {
               </h2>
               <p className="mt-1 text-sm text-[#94A3B8]">
                 {t(
-                  "Đóng gói hoàn chỉnh JavaFX + Java Runtime, Google OAuth 2.0 + PKCE, cấu hình người dùng %APPDATA%\\8System và phát hiện địa chỉ máy chủ qua HTTPS.",
-                  "Complete JavaFX + Java Runtime packaging, Google OAuth 2.0 + PKCE, per-user %APPDATA%\\8System config and HTTPS endpoint discovery."
+                  "Giao diện Auction OS toàn diện (Dark/Light, Meridian Live Room, Bento Dashboard, Ví ký quỹ toàn trang), bộ ảnh sản phẩm studio, video hướng dẫn mới, biểu tượng Squircle Win32 và trình tự cập nhật 1 chạm có xác thực SHA-256.",
+                  "Full Auction OS desktop redesign (Dark/Light, Meridian Live Room, Bento Dashboard, full-page Escrow Wallet), luxury studio gallery assets, new in-app walkthrough video, Win32 Squircle icon and SHA-256 verified single-hop updater."
                 )}
               </p>
             </div>

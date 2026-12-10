@@ -155,8 +155,8 @@ export function SecuritySection() {
                   {t("Thông tin minh bạch:", "Transparency note:")}
                 </strong>{" "}
                 {t(
-                  "Kết nối TCP giữa client và server ở phiên bản v1.0.0 chưa bật TLS. Chỉ kết nối tới máy chủ tin cậy và không dùng lại mật khẩu quan trọng; đăng nhập Google không truyền mật khẩu qua kết nối này. Ví và thanh toán sử dụng tiền mô phỏng (không liên quan tiền thật).",
-                  "The TCP link between client and server in v1.0.0 does not yet use TLS. Only connect to trusted servers and avoid reusing sensitive passwords; Google Sign-In never transmits passwords over TCP. All wallet transactions use simulated virtual currency."
+                  "Kết nối TCP giữa client và server ở phiên bản hiện tại chưa bật TLS. Chỉ kết nối tới máy chủ tin cậy và không dùng lại mật khẩu quan trọng; đăng nhập Google không truyền mật khẩu qua kết nối này. Ví và thanh toán sử dụng tiền mô phỏng (không liên quan tiền thật).",
+                  "The TCP link between client and server in the current release does not yet use TLS. Only connect to trusted servers and avoid reusing sensitive passwords; Google Sign-In never transmits passwords over TCP. All wallet transactions use simulated virtual currency."
                 )}
               </div>
             </div>

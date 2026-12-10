@@ -1,12 +1,12 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "date": "2026-12-11",
-  "file": "8System-Setup-v1.2.1.exe",
-  "size": 56388190,
-  "sha256": "d226e525f4c17e22c7b40e017c0ca9f352da427f8ba7e1100b4fa7831ed70cac",
+  "file": "8System-Setup-v1.2.2.exe",
+  "size": 57872447,
+  "sha256": "33944e0bb323b7ab98a77cd0f7e0de703f422b47c5d478606e8b31021f732974",
   "signed": false,
   "published": true,
-  "url": "https://github.com/ronaldobp223/8System-Website/releases/download/v1.2.1/8System-Setup-v1.2.1.exe",
+  "url": "https://github.com/ronaldobp223/8System-Website/releases/download/v1.2.2/8System-Setup-v1.2.2.exe",
   "releasesPageUrl": "https://github.com/ronaldobp223/8System-Website/releases",
   "issuesUrl": "https://github.com/ronaldobp223/8System-Website/issues"
 }
