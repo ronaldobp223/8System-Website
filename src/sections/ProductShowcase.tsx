@@ -14,6 +14,8 @@ interface ShowcaseItem {
   kind: "video" | "image";
   src: string;
   poster?: string;
+  captions?: string;
+  badge?: string;
   labelVi: string;
   labelEn: string;
   captionVi: string;
@@ -26,12 +28,27 @@ const ITEMS: ShowcaseItem[] = [
     kind: "video",
     src: "./assets/videos/8system-demo.mp4",
     poster: "./assets/videos/8system-demo-poster.webp",
-    labelVi: "Video giới thiệu",
-    labelEn: "Walkthrough Video",
+    captions: "./assets/videos/8system-subtitles-vi.vtt",
+    badge: "FULL HD 60FPS",
+    labelVi: "Trailer chính thức",
+    labelEn: "Official Launch Trailer",
     captionVi:
-      "Video ghi hình trực tiếp toàn bộ trải nghiệm 8SYSTEM Auction OS mới nhất: đăng nhập Auth Studio, Tổng quan Bento, Sàn đấu giá, Ví ký quỹ SQLite, Đặt giá trực tiếp, Proxy Bidding, Lịch sử JSON, chế độ Sáng/Tối và Quản trị.",
+      "Video ra mắt chính thức ứng dụng desktop 8SYSTEM Auction OS (107 giây · 60 FPS · Thuyết minh & phụ đề tiếng Việt): từ Cổng xác thực Google OAuth 2.0, Tổng quan Bento, Sàn đấu giá, Phiên đấu trực tiếp với Proxy Bidding & Chống phút chót +60s đến Ví ký quỹ SQLite và Trung tâm Quản trị.",
     captionEn:
-      "Real live-recorded walkthrough of the latest 8SYSTEM Auction OS build: Auth Studio, Bento Dashboard, Marketplace, SQLite Escrow Wallet, Live Bidding, Proxy Auto-Bid, JSON Audit, Dark/Light themes and Admin Center.",
+      "Official 8SYSTEM Auction OS desktop launch trailer (107s · 60 FPS · Vietnamese narration & subtitles): Google OAuth 2.0 Auth Studio, Bento Dashboard, Marketplace discovery, Live Auction with Proxy Bidding & +60s Anti-Sniping, SQLite Escrow Wallet and Admin Center.",
+  },
+  {
+    id: "teaser",
+    kind: "video",
+    src: "./assets/videos/8system-teaser-30s.mp4",
+    poster: "./assets/videos/8system-demo-poster.webp",
+    badge: "30S · 60FPS",
+    labelVi: "Teaser 30 giây",
+    labelEn: "30s Teaser",
+    captionVi:
+      "Bản rút gọn 30 giây nhịp độ nhanh giới thiệu trọn vẹn điểm nhấn cốt lõi của ứng dụng desktop 8SYSTEM: đấu giá thời gian thực, Proxy Bidding, chống phút chót +60s và ví ký quỹ SQLite.",
+    captionEn:
+      "Fast-paced 30-second highlight cut showcasing 8SYSTEM's core desktop capabilities: real-time bidding, Proxy Auto-Bid, +60s Anti-Sniping and SQLite Escrow Wallet.",
   },
   {
     id: "room",
@@ -199,12 +216,15 @@ export function ProductShowcase() {
   }, []);
 
   const handleSelectTab = (idx: number) => {
-    if (activeIdx === 0 && idx !== 0 && videoRef.current) {
+    if (ITEMS[activeIdx].kind === "video" && idx !== activeIdx && videoRef.current) {
       videoRef.current.pause();
       setVideoPlaying(false);
     }
     setActiveIdx(idx);
-    if (idx === 0) setVideoEnded(false);
+    if (ITEMS[idx].kind === "video") {
+      setVideoPlaying(false);
+      setVideoEnded(false);
+    }
   };
 
   const handleStartVideo = () => {
@@ -328,7 +348,7 @@ export function ProductShowcase() {
               ) : (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#22D3EE]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE]" />
-                  HD 24FPS
+                  {active.badge ?? "FULL HD 60FPS"}
                 </span>
               )}
             </div>
@@ -337,6 +357,7 @@ export function ProductShowcase() {
             {active.kind === "video" ? (
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#03050B]">
                 <video
+                  key={active.id}
                   ref={videoRef}
                   src={active.src}
                   poster={active.poster}
@@ -354,7 +375,16 @@ export function ProductShowcase() {
                     setVideoEnded(true);
                   }}
                   className="h-full w-full object-contain"
-                />
+                >
+                  {active.captions && (
+                    <track
+                      kind="captions"
+                      src={active.captions}
+                      srcLang="vi"
+                      label="Tiếng Việt"
+                    />
+                  )}
+                </video>
 
                 {!videoPlaying && (
                   <button
@@ -376,8 +406,8 @@ export function ProductShowcase() {
                     </span>
                     <span className="mt-4 rounded-full border border-[#1E293B] bg-[#080B14]/90 px-4 py-1.5 font-mono text-xs font-medium text-[#F8FAFC] shadow-lg backdrop-blur-md">
                       {videoEnded
-                        ? t("Xem lại video giới thiệu 8SYSTEM", "Replay 8SYSTEM Walkthrough")
-                        : t(`Phát video giới thiệu 8SYSTEM v${release.version}`, `Play 8SYSTEM v${release.version} Walkthrough`)}
+                        ? t(`Xem lại ${active.labelVi.toLowerCase()}`, `Replay ${active.labelEn}`)
+                        : t(`Phát ${active.labelVi} 8SYSTEM v${release.version}`, `Play 8SYSTEM v${release.version} ${active.labelEn}`)}
                     </span>
                   </button>
                 )}
