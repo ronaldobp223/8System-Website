@@ -24,6 +24,20 @@ interface ShowcaseItem {
 
 const ITEMS: ShowcaseItem[] = [
   {
+    id: "demo-nhom8",
+    kind: "video",
+    src: "./assets/videos/8system-demo-nhom8.mp4",
+    poster: "./assets/videos/8system-demo-nhom8-poster.webp",
+    captions: "./assets/videos/8system-demo-nhom8-vi.vtt",
+    badge: "DEMO 05:40 · 1080P",
+    labelVi: "Video Demo Nhóm 8",
+    labelEn: "Group 8 Full Demo (5m40)",
+    captionVi:
+      "Video demo đầy đủ của Nhóm 8 — Lập trình nâng cao (2627I_UET.CS2043_3): giới thiệu 4 thành viên, cách chạy Server & nhiều Client, OOP phân quyền 3 vai trò, Ví ký quỹ SQLite ACID, Realtime Update 2 Client song song, Proxy Bidding (PriorityQueue), Anti-Sniping +60s, Concurrent Bidding 20 Virtual Threads (19/19 JUnit 5 PASS), xử lý lỗi và phần nâng cao TCP Pinggy, Google Cloud OAuth 2.0, Email OTP thật & bộ cài Windows EXE.",
+    captionEn:
+      "Complete 5m40s technical demo by Group 8 (UET-VNU CS2043): team intro, Server + multi-client setup, 3-role OOP security, ACID SQLite Escrow, dual-client Realtime Push, PriorityQueue Proxy Bidding, +60s Anti-Sniping, 20-thread Concurrent Bidding (19/19 JUnit 5 PASS), error handling, plus Pinggy TCP tunnel, Google Cloud OAuth 2.0 + PKCE, real Email OTP and standalone Windows installer.",
+  },
+  {
     id: "video",
     kind: "video",
     src: "./assets/videos/8system-demo.mp4",

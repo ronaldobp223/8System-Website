@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:05.446
+Xin chào thầy Vũ Đức Hiếu. cô Nguyễn Huỳnh Trà My và cô Vũ Thị Hồng Nhạn.
+
+2
+00:00:05.446 --> 00:00:10.511
+Chúng em là Nhóm 8. lớp Lập trình nâng cao (2627I_UET.CS2043_3). gồm 4 thành viên:
+
+3
+00:00:10.511 --> 00:00:15.278
+Nguyễn Ngọc Tân. Nguyễn Đình Hải Long. Nguyễn Tuấn Tú và Nguyễn Khắc Anh Tuấn.
+
+4
+00:00:15.278 --> 00:00:20.269
+Hôm nay. nhóm xin trình bày video demo thực tế hệ thống đấu giá trực tuyến 8System.
+
+5
+00:00:23.700 --> 00:00:28.958
+Trước tiên là cách khởi chạy hệ thống từ máy chủ và nhiều client đồng thời.
+
+6
+00:00:28.958 --> 00:00:36.494
+Ở cửa sổ đầu tiên. khởi động Server bằng Maven (--demo) trên cổng TCP 5050 với Virtual Threads và SQLite.
+
+7
+00:00:36.494 --> 00:00:42.628
+Tiếp theo. mở đồng thời nhiều ứng dụng Client bằng JavaFX hoặc bộ cài Windows độc lập.
+
+8
+00:00:42.628 --> 00:00:48.324
+kết nối song song người bán. nhiều người mua và quản trị viên về cùng một máy chủ.
+
+9
+00:00:51.733 --> 00:00:58.874
+Tại cổng xác thực. tài khoản nội bộ được mã hóa PBKDF2-SHA256 (210.000 vòng) kèm salt ngẫu nhiên.
+
+10
+00:00:58.874 --> 00:01:05.212
+Kiến trúc OOP phân tách rõ 3 vai trò Người mua. Người bán và Quản trị viên kế thừa từ User.
+
+11
+00:01:05.212 --> 00:01:12.621
+Mọi quyền thao tác đều được xác minh trực tiếp trên Server theo phiên socket. chống giả mạo từ Client.
+
+12
+00:01:12.621 --> 00:01:18.512
+Sau khi đăng nhập. màn hình Tổng quan Bento hiển thị trực tiếp các chỉ số toàn sàn.
+
+13
+00:01:21.533 --> 00:01:29.464
+Với vai trò Người bán. Seller Studio dùng mẫu ItemFactory cho 3 phân loại: Điện tử. Nghệ thuật và Phương tiện.
+
+14
+00:01:29.464 --> 00:01:36.954
+Người bán nhập giá khởi điểm. chọn mốc giờ nhanh. tải ảnh tự động tối ưu 1.000px và xem trước thẻ sản phẩm.
+
+15
+00:01:36.954 --> 00:01:42.858
+Trên Sàn đấu giá. người mua dễ dàng lọc theo trạng thái. phân loại. tìm kiếm từ khóa
+
+16
+00:01:42.858 --> 00:01:46.647
+và đánh dấu sao để theo dõi các phiên đấu giá quan tâm.
+
+17
+00:01:49.867 --> 00:01:55.331
+Hệ thống tích hợp Ví ký quỹ SQLite ACID giúp kiểm soát số dư chặt chẽ trước mỗi lượt đặt giá.
+
+18
+00:01:55.331 --> 00:02:00.645
+Mọi lệnh nạp rút mô phỏng đều gắn mã UUID idempotent chống ghi trùng khi mạng chập chờn.
+
+19
+00:02:00.645 --> 00:02:07.007
+Khoản ký quỹ tự động khóa theo mức lớn hơn giữa giá dẫn đầu và trần Auto-Bid. hoàn giữ ngay khi bị vượt giá.
+
+20
+00:02:07.007 --> 00:02:12.920
+Khi chốt phiên. thanh toán từ người thắng sang người bán diễn ra trong cùng 1 giao dịch nguyên tử.
+
+21
+00:02:16.033 --> 00:02:22.849
+Tiếp theo là tình huống cập nhật thời gian thực giữa 2 Client chạy song song (Dark & Light Mode).
+
+22
+00:02:22.849 --> 00:02:30.013
+Khi Client trái đặt 900.000 ₫. Server xác thực. ghi SQLite rồi phát sự kiện đẩy TCP/JSON (changed).
+
+23
+00:02:30.013 --> 00:02:36.217
+Hàng đợi gộp từng kết nối giúp client chậm không giữ khóa hay làm nghẽn các client khác.
+
+24
+00:02:36.217 --> 00:02:42.770
+Ngay lập tức. Client phải tự làm mới giá. lịch sử và bật cảnh báo vượt giá mà không cần tải lại.
+
+25
+00:02:46.700 --> 00:02:53.367
+Đấu giá tự động Proxy Bidding được cài đặt bằng hàng đợi ưu tiên PriorityQueue.
+
+26
+00:02:53.367 --> 00:03:02.086
+Server tính thẳng mức giá tối thiểu từ trần đối thủ mạnh nhất. ưu tiên người đăng ký trước khi trùng trần.
+
+27
+00:03:02.086 --> 00:03:10.086
+Khi có lượt hợp lệ trong 10 giây cuối. Anti-Sniping tự động gia hạn +60 giây để đảm bảo công bằng.
+
+28
+00:03:10.086 --> 00:03:18.292
+Toàn bộ biến động được vẽ lên Biểu đồ diễn biến giá theo thời gian và hỗ trợ xuất file JSON kiểm toán.
+
+29
+00:03:22.100 --> 00:03:29.418
+Trong tình huống Concurrent Bidding: 20 Virtual Threads cùng gửi mức giá giống nhau tại một thời điểm.
+
+30
+00:03:29.418 --> 00:03:36.649
+AuctionManager tuần tự hóa bằng synchronized kết hợp ReentrantReadWriteLock và giao dịch SQLite.
+
+31
+00:03:36.649 --> 00:03:43.536
+Kết quả chỉ đúng 1 lượt thắng duy nhất. 19 lượt xung đột bị từ chối sạch. 0 race condition. 0 lệch ví.
+
+32
+00:03:43.536 --> 00:03:50.596
+Toàn bộ được kiểm chứng tự động bằng JUnit 5 (13 test nghiệp vụ. 3 test mạng. 3 test xác thực đều PASS).
+
+33
+00:03:54.000 --> 00:04:01.771
+Mọi tình huống lỗi được bắt gọn qua AuctionException: đặt giá thấp. tự đặt đè. thiếu số dư. sai quyền. mất mạng.
+
+34
+00:04:01.771 --> 00:04:08.773
+Tất cả đều trả về thông điệp tiếng Việt rõ ràng. bảo toàn trạng thái dữ liệu và không gây treo ứng dụng.
+
+35
+00:04:08.773 --> 00:04:16.116
+Quản trị viên có Trung tâm Điều hành riêng để giám sát KPI. khóa tài khoản an toàn. đóng sớm hoặc hủy phiên.
+
+36
+00:04:16.116 --> 00:04:23.118
+Người dùng có thể đổi tên hiển thị đồng bộ thời gian thực. chuyển vai trò và đổi giao diện Dark / Light.
+
+37
+00:04:26.733 --> 00:04:36.428
+Phần nâng cao: mở rộng 8System thành một ứng dụng desktop hoàn chỉnh có thể triển khai chạy thực tế.
+
+38
+00:04:36.428 --> 00:04:46.720
+1. Bắt đường hầm TCP Pinggy + tự động đọc endpoint server.json giúp đa máy kết nối trực tiếp qua Internet.
+
+39
+00:04:46.720 --> 00:04:56.295
+2. Cấu hình Google Cloud triển khai đăng nhập Google OAuth 2.0 + PKCE (S256) qua trình duyệt thật.
+
+40
+00:04:56.295 --> 00:05:06.348
+3. Gửi mã OTP 6 chữ số thật về Email (Brevo API / Gmail SMTP). mã băm SHA-256. hiệu lực 5 phút & chống spam.
+
+41
+00:05:06.348 --> 00:05:16.880
+4. Đóng gói bộ cài Windows 64-bit độc lập (jpackage + Inno Setup). tự cập nhật SHA-256 & Website chính thức.
+
+42
+00:05:20.900 --> 00:05:26.533
+Trên đây là toàn bộ phần demo hệ thống đấu giá trực tuyến 8System của Nhóm 8.
+
+43
+00:05:26.533 --> 00:05:32.905
+Thầy cô và các bạn có thể quét mã QR để truy cập website và tải trực tiếp bộ cài ứng dụng.
+
+44
+00:05:32.905 --> 00:05:36.415
+Nhóm 8 xin chân thành cảm ơn thầy cô đã theo dõi!
