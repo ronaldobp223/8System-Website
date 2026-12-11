@@ -81,97 +81,97 @@ Khoản ký quỹ tự động khóa theo mức lớn hơn giữa giá dẫn đ�
 Khi chốt phiên. thanh toán từ người thắng sang người bán diễn ra trong cùng 1 giao dịch nguyên tử.
 
 21
-00:02:16.033 --> 00:02:22.849
-Tiếp theo là tình huống cập nhật thời gian thực giữa 2 Client chạy song song (Dark & Light Mode).
+00:02:15.933 --> 00:02:22.097
+Tiếp theo là cập nhật thời gian thực giữa 2 Client chạy song song (Dark & Light Mode).
 
 22
-00:02:22.849 --> 00:02:30.013
-Khi Client trái đặt 900.000 ₫. Server xác thực. ghi SQLite rồi phát sự kiện đẩy TCP/JSON (changed).
+00:02:22.097 --> 00:02:29.512
+Khi Client trái đặt 900.000 ₫. Server ghi SQLite rồi đẩy sự kiện TCP/JSON (changed) qua hàng đợi gộp.
 
 23
-00:02:30.013 --> 00:02:36.217
-Hàng đợi gộp từng kết nối giúp client chậm không giữ khóa hay làm nghẽn các client khác.
+00:02:29.512 --> 00:02:35.497
+Cửa sổ phải lập tức làm mới giá. lịch sử và bật cảnh báo vượt giá mà không cần tải lại.
 
 24
-00:02:36.217 --> 00:02:42.770
-Ngay lập tức. Client phải tự làm mới giá. lịch sử và bật cảnh báo vượt giá mà không cần tải lại.
+00:02:35.497 --> 00:02:43.090
+Bản v1.3.3 bổ sung Phòng chat trực tiếp (chỉ người đã đặt giá/người bán/admin) & Avatar đồng bộ tức thì.
 
 25
-00:02:46.700 --> 00:02:53.367
+00:02:46.500 --> 00:02:52.522
 Đấu giá tự động Proxy Bidding được cài đặt bằng hàng đợi ưu tiên PriorityQueue.
 
 26
-00:02:53.367 --> 00:03:02.086
-Server tính thẳng mức giá tối thiểu từ trần đối thủ mạnh nhất. ưu tiên người đăng ký trước khi trùng trần.
+00:02:52.522 --> 00:03:00.211
+Server tính thẳng mức giá tối thiểu từ trần đối thủ mạnh nhất. ưu tiên người đăng ký sớm khi trùng trần.
 
 27
-00:03:02.086 --> 00:03:10.086
+00:03:00.211 --> 00:03:07.436
 Khi có lượt hợp lệ trong 10 giây cuối. Anti-Sniping tự động gia hạn +60 giây để đảm bảo công bằng.
 
 28
-00:03:10.086 --> 00:03:18.292
-Toàn bộ biến động được vẽ lên Biểu đồ diễn biến giá theo thời gian và hỗ trợ xuất file JSON kiểm toán.
+00:03:07.436 --> 00:03:15.033
+Biến động giá kèm Avatar người tham gia được vẽ trực tiếp lên Biểu đồ giá và hỗ trợ xuất JSON kiểm toán.
 
 29
-00:03:22.100 --> 00:03:29.418
-Trong tình huống Concurrent Bidding: 20 Virtual Threads cùng gửi mức giá giống nhau tại một thời điểm.
+00:03:18.433 --> 00:03:26.203
+Concurrent Bidding: 20 Virtual Threads cùng gửi mức giá giống nhau tại một thời điểm (CountDownLatch).
 
 30
-00:03:29.418 --> 00:03:36.649
+00:03:26.203 --> 00:03:33.704
 AuctionManager tuần tự hóa bằng synchronized kết hợp ReentrantReadWriteLock và giao dịch SQLite.
 
 31
-00:03:36.649 --> 00:03:43.536
+00:03:33.704 --> 00:03:40.848
 Kết quả chỉ đúng 1 lượt thắng duy nhất. 19 lượt xung đột bị từ chối sạch. 0 race condition. 0 lệch ví.
 
 32
-00:03:43.536 --> 00:03:50.596
-Toàn bộ được kiểm chứng tự động bằng JUnit 5 (13 test nghiệp vụ. 3 test mạng. 3 test xác thực đều PASS).
+00:03:40.848 --> 00:03:48.796
+Kiểm chứng tự động JUnit 5 bản v1.3.3: 26/26 bài test lõi PASS (17 Manager · 6 Network · 3 Auth) + 2 ViewTest CI.
 
 33
-00:03:54.000 --> 00:04:01.771
-Mọi tình huống lỗi được bắt gọn qua AuctionException: đặt giá thấp. tự đặt đè. thiếu số dư. sai quyền. mất mạng.
+00:03:52.000 --> 00:04:00.208
+Xử lý chặt mọi ngoại lệ qua AuctionException: giá sai. thiếu số dư. chặn chat chưa đặt giá. phiên tạm dừng. mất mạng.
 
 34
-00:04:01.771 --> 00:04:08.773
-Tất cả đều trả về thông điệp tiếng Việt rõ ràng. bảo toàn trạng thái dữ liệu và không gây treo ứng dụng.
+00:04:00.208 --> 00:04:08.157
+Quản trị v1.3.3 hỗ trợ 7 trạng thái: Duyệt phiên. Tạm dừng/Tiếp tục bù giờ. Đóng sớm. Mở lại phiên hủy & Xóa bảo vệ.
 
 35
-00:04:08.773 --> 00:04:16.116
-Quản trị viên có Trung tâm Điều hành riêng để giám sát KPI. khóa tài khoản an toàn. đóng sớm hoặc hủy phiên.
+00:04:08.157 --> 00:04:15.674
+Toàn bộ thao tác kiểm duyệt và xóa phiên được lưu bền vững vào Nhật ký kiểm toán (AuditEntry) trong SQLite.
 
 36
-00:04:16.116 --> 00:04:23.118
-Người dùng có thể đổi tên hiển thị đồng bộ thời gian thực. chuyển vai trò và đổi giao diện Dark / Light.
+00:04:15.674 --> 00:04:23.709
+Người dùng tùy chỉnh Avatar. đổi tên hiển thị đồng bộ thời gian thực. dọn phiên đã kết thúc và đổi Dark/Light Mode.
 
 37
-00:04:26.733 --> 00:04:36.428
-Phần nâng cao: mở rộng 8System thành một ứng dụng desktop hoàn chỉnh có thể triển khai chạy thực tế.
+00:04:26.933 --> 00:04:35.601
+Phần nâng cao: hoàn thiện 8System v1.3.3 như một ứng dụng desktop thương mại chạy thực tế.
 
 38
-00:04:36.428 --> 00:04:46.720
-1. Bắt đường hầm TCP Pinggy + tự động đọc endpoint server.json giúp đa máy kết nối trực tiếp qua Internet.
+00:04:35.601 --> 00:04:45.205
+1. Bắt đường hầm TCP Pinggy + tự đọc endpoint server.json giúp đa máy đấu giá trực tiếp qua Internet.
 
 39
-00:04:46.720 --> 00:04:56.295
+00:04:45.205 --> 00:04:54.576
 2. Cấu hình Google Cloud triển khai đăng nhập Google OAuth 2.0 + PKCE (S256) qua trình duyệt thật.
 
 40
-00:04:56.295 --> 00:05:06.348
-3. Gửi mã OTP 6 chữ số thật về Email (Brevo API / Gmail SMTP). mã băm SHA-256. hiệu lực 5 phút & chống spam.
+00:04:54.576 --> 00:05:03.712
+3. Gửi mã OTP 6 chữ số thật về Email (Brevo API / Gmail SMTP). mã băm SHA-256 & giới hạn chống spam.
 
 41
-00:05:06.348 --> 00:05:16.880
-4. Đóng gói bộ cài Windows 64-bit độc lập (jpackage + Inno Setup). tự cập nhật SHA-256 & Website chính thức.
+00:05:03.712 --> 00:05:13.785
+4. Đóng gói bộ cài Windows 64-bit độc lập (v1.3.3 · jpackage + Inno Setup). tự cập nhật SHA-256 & Website.
 
 42
-00:05:20.900 --> 00:05:26.533
+00:05:17.200 --> 00:05:22.833
 Trên đây là toàn bộ phần demo hệ thống đấu giá trực tuyến 8System của Nhóm 8.
 
 43
-00:05:26.533 --> 00:05:32.905
+00:05:22.833 --> 00:05:29.205
 Thầy cô và các bạn có thể quét mã QR để truy cập website và tải trực tiếp bộ cài ứng dụng.
 
 44
-00:05:32.905 --> 00:05:36.415
+00:05:29.205 --> 00:05:32.715
 Nhóm 8 xin chân thành cảm ơn thầy cô đã theo dõi!
